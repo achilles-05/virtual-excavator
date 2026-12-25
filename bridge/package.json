@@ -1,0 +1,13 @@
+{
+  "name": "virtual-excavator-bridge",
+  "description": "OPC UA link between the machine model and a PLC",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node bridge.js",
+    "measure": "node measure.js"
+  },
+  "dependencies": {
+    "node-opcua": "^2.198.5"
+  }
+}
