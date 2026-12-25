@@ -16,7 +16,7 @@ Simulated hydraulic excavator controlled by an IEC 61131-3 Structured Text progr
 ## How it works
 
 ```
-levers -> PLC program -> valve and pump commands -> oil flow -> cylinders move -> sensors -> PLC program
+levers -> PLC program -> valves and pump -> oil flow -> cylinders -> sensors -> PLC program
 ```
 
 | Part | What it does | Where |
