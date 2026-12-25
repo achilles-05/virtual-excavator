@@ -1,0 +1,12 @@
+{
+  "main": "PRG_Main",
+  "cycle_ms": 10,
+  "files": [
+    "DUTs/E_Mode.st", "DUTs/E_Grade.st", "DUTs/ST_AxisPar.st",
+    "GVLs/GVL_IO.st", "GVLs/GVL_HMI.st", "GVLs/GVL_Par.st",
+    "POUs/PRG_Main.st", "POUs/FB_ModeControl.st", "POUs/FB_AxisControl.st", "POUs/FB_GradePlanner.st",
+    "POUs/FB_PumpControl.st", "POUs/FB_AxisMonitor.st", "POUs/FB_PumpMonitor.st", "POUs/FB_PoseMove.st",
+    "POUs/FB_MoveTo.st", "POUs/FB_AnalogIn.st", "POUs/F_ForwardKin.st", "POUs/F_InverseKin.st",
+    "POUs/F_SpeedToSpool.st", "POUs/F_CosRule.st", "POUs/F_Atan2.st"
+  ]
+}
