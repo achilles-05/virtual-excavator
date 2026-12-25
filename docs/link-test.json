@@ -1,0 +1,38 @@
+{
+  "startAlarm": 303,
+  "passes": [
+    {
+      "depth": 0.3,
+      "slope": 0,
+      "done": true,
+      "worst_mm": 8,
+      "rms_mm": 2.2
+    },
+    {
+      "depth": 0.5,
+      "slope": -6,
+      "done": true,
+      "worst_mm": 10.7,
+      "rms_mm": 2.5
+    }
+  ],
+  "estop_ms": 20.3,
+  "wire_ms": 58.1,
+  "modeAfterRepair": 2,
+  "swap_ms": {
+    "median": 3.13,
+    "p99": 16.43,
+    "max": 52.71
+  },
+  "period_ms": {
+    "median": 10,
+    "p99": 16.5,
+    "max": 52.75
+  },
+  "exchanges": 3657,
+  "signals": 57,
+  "lost": {
+    "alarm": 601,
+    "ms": 513
+  }
+}
