@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Excavator Control System</title>
+<meta name="description" content="Simulated hydraulic excavator controlled by an IEC 61131-3 Structured Text program. Drive it in the browser, break it and watch the controller respond.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%231d262b' stroke-width='2.5'/%3E%3Cpath d='M16 3l7 10H9z' fill='%231d262b'/%3E%3Cpath d='M5 27L27 5' stroke='%23c2302c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="hmi/style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Virtual Excavator</h1>
+    <ol class="modes" aria-label="Operating mode of the PLC"></ol>
+    <nav class="links" aria-label="Project documents">
+      <a href="docs.html#test-report">Test report</a>
+      <a href="docs.html#engineering-pack">Engineering pack</a>
+      <a id="repo" hidden>Source code</a>
+    </nav>
+  </header>
+
+  <section class="scene" aria-label="Excavator">
+    <canvas id="scene" role="img" aria-label="Side view of the excavator, moving live"></canvas>
+    <div class="gauges" aria-label="Gauges"></div>
+    <div class="alarm" role="alert" hidden></div>
+    <div class="errcard" hidden>
+      <p><b>Bucket tip against the line</b><span id="errtxt"></span></p>
+      <canvas id="err" role="img" aria-label="Distance of the bucket tip from the target line during the pass"></canvas>
+    </div>
+    <div class="intro">
+      <h2>Drive a hydraulic excavator in your browser</h2>
+      <p>The machine is a physics model of pump, valves, cylinders and arm. A PLC program in IEC 61131-3 Structured Text controls it, and this page runs that program 100 times a second.</p>
+      <p><button type="button" class="main" id="tour">Watch the 45 second tour</button><button type="button" id="drive">Drive it myself</button></p>
+    </div>
+    <p class="caption" aria-live="polite" hidden></p>
+    <p class="says"></p>
+  </section>
+
+  <section class="panel" aria-label="Operator controls">
+    <div class="block top">
+      <div>
+        <div class="row two"><button type="button" id="manual" class="mode">Manual</button><button type="button" id="reset">Reset</button></div>
+        <div class="row switches"><label><input type="checkbox" id="key" checked><span>Key on</span></label><label><input type="checkbox" id="pilot" checked><span>Safety lever down</span></label></div>
+      </div>
+      <button type="button" id="estop" aria-pressed="false" title="Emergency stop (Esc)"><span>STOP</span></button>
+    </div>
+
+    <div class="block">
+      <h2>Levers</h2>
+      <div id="levers"></div>
+      <div class="row pose"><span>Go to</span><button type="button" data-pose="0.70,0.30,0.48">Ready</button><button type="button" data-pose="0.80,0.05,0.20">Stretched</button><button type="button" data-pose="0.62,0.62,0.50">Tucked in</button></div>
+    </div>
+
+    <div class="block">
+      <h2>Auto Grade</h2>
+      <label class="slide"><span>Depth</span><input type="range" id="depth" min="0" max="0.8" step="0.05" value="0.3"><output></output></label>
+      <label class="slide"><span>Slope</span><input type="range" id="slope" min="-12" max="12" step="1" value="0"><output></output></label>
+      <div class="row go"><button type="button" id="auto" class="main">Start Auto Grade</button><button type="button" id="refill" title="Fill in the trenches and empty the bucket">New ground</button></div>
+    </div>
+
+    <div class="block">
+      <h2>Break something</h2>
+      <div class="seg" role="radiogroup" aria-label="Which cylinder"></div>
+      <div class="faults"></div>
+      <button type="button" id="repair" class="wide">Repair everything and reset</button>
+    </div>
+    <p class="foot">Independent project, not affiliated with Bosch Rexroth.</p>
+  </section>
+
+  <section class="drawer">
+    <div class="tabs" role="tablist"></div>
+    <div class="pane" id="p-hyd" role="tabpanel"></div>
+    <div class="pane" id="p-tr" role="tabpanel" hidden></div>
+    <div class="pane" id="p-code" role="tabpanel" hidden></div>
+    <div class="pane" id="p-sig" role="tabpanel" hidden></div>
+    <div class="pane" id="p-log" role="tabpanel" hidden></div>
+  </section>
+</div>
+<noscript>This demo needs JavaScript.</noscript>
+<script type="module" src="hmi/app.js"></script>
+</body>
+</html>

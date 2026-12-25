@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents, Virtual Excavator</title>
+<meta name="description" content="Test report, hydraulic schematic, sizing, commissioning checklist and service guide of the Virtual Excavator.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%231d262b' stroke-width='2.5'/%3E%3Cpath d='M16 3l7 10H9z' fill='%231d262b'/%3E%3Cpath d='M5 27L27 5' stroke='%23c2302c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="hmi/style.css">
+<style>
+  html { scroll-padding-top: 66px; }
+  body { background: var(--raised); font-size: 16px; line-height: 1.55; }
+  header { position: sticky; top: 0; height: 50px; z-index: 5; }
+  header a { color: #fff; } h1 a { text-decoration: none; }
+  .page { display: grid; grid-template-columns: 236px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
+  .toc { position: sticky; top: 50px; align-self: start; max-height: calc(100dvh - 50px); overflow: auto; padding: 28px 12px 28px 16px; font-size: 15px; }
+  .toc ul { list-style: none; margin: 0; padding: 0; }
+  .toc a { display: block; padding: 6px 10px; border-radius: 4px; color: var(--ink); text-decoration: none; line-height: 1.3; }
+  .toc a:hover { background: var(--panel); }
+  .toc a[aria-current] { background: var(--ink); color: #fff; font-weight: 600; }
+  .toc ul ul { margin: 4px 0 10px 10px; border-left: 1px solid var(--line2); }
+  .toc ul ul a { font-size: 14px; color: var(--ink2); padding: 4px 10px; }
+  article { padding: 30px 40px 90px 36px; min-width: 0; }
+  article > :is(p, ul, ol) { max-width: 74ch; }
+  article h1 { font-size: 34px; line-height: 1.15; margin-bottom: 16px; white-space: normal; }
+  article h2 { font-size: 22px; line-height: 1.2; margin: 44px 0 12px; }
+  article h3 { font-size: 17px; margin: 28px 0 8px; }
+  article p, article ul, article ol, article pre, article figure { margin: 0 0 14px; }
+  article ul, article ol { padding-left: 24px; } article li { margin-bottom: 7px; } article li::marker { color: var(--ink2); }
+  article b { font-weight: 600; } article a { color: #1b4fa8; text-underline-offset: 3px; }
+  article img { display: block; width: 100%; height: auto; max-width: 1080px; border: 1px solid var(--line2); border-radius: 5px; background: #fff; }
+  code { font: 0.875em/1.4 var(--mono); background: var(--panel); padding: 1px 5px; border-radius: 3px; }
+  pre { background: var(--panel); padding: 13px 16px; border-radius: 5px; overflow: auto; } pre code { background: none; padding: 0; }
+  .table { overflow-x: auto; margin: 4px 0 20px; max-width: 1080px; }
+  article table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  article th { text-align: left; font-weight: 600; font-size: 14px; color: var(--ink2); border-bottom: 2px solid var(--ink); }
+  article :is(th, td) { padding: 8px 18px 8px 0; vertical-align: top; min-width: 74px; }
+  article td { border-bottom: 1px solid var(--line2); }
+  article td code, article td:first-child b { white-space: nowrap; }
+  .tick { list-style: none; padding: 0 !important; } .tick label { display: flex; gap: 11px; align-items: flex-start; }
+  .tick input { width: 18px; height: 18px; margin: 3px 0 0; flex: none; accent-color: var(--ink); } .tick input:checked + span { color: var(--ink2); }
+  @media (max-width: 860px) {
+    .page { display: block; } .toc { position: static; max-height: none; padding: 16px 16px 0; } .toc ul ul { display: none; }
+    .toc > ul { display: flex; flex-wrap: wrap; gap: 6px; } .toc a { border: 1px solid var(--line); }
+    article { padding: 26px 16px 70px; } article h1 { font-size: 28px; }
+    .links a:not(.back) { display: none; }
+  }
+  @media print { header, .toc { display: none; } .page { display: block; } article { padding: 0; } article h2, article h3 { break-after: avoid; } tr, img { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="index.html">Virtual Excavator</a></h1>
+  <nav class="links" aria-label="Site"><a class="back" href="index.html">Open the simulator</a></nav>
+</header>
+<div class="page">
+  <nav class="toc" aria-label="Documents"></nav>
+  <article tabindex="-1"></article>
+</div>
+<script type="module">
+import { render } from './hmi/markdown.js';
+const DOCS = { 'engineering-pack': 'Engineering pack', sizing: 'Sizing', commissioning: 'Commissioning checklist', 'service-guide': 'Service guide', 'test-report': 'Test report' };
+const toc = document.querySelector('.toc'), art = document.querySelector('article'); let shown = null;
+async function show() {
+  let [page, section] = location.hash.slice(1).split('/'); if (!DOCS[page]) { page = 'engineering-pack'; section = ''; }
+  if (page !== shown) {
+    const r = await fetch(`docs/${page}.md`); if (!r.ok) { art.innerHTML = '<h1>This document could not be loaded</h1><p>Reload the page, or open the file in the docs folder of the source code.</p>'; return; }
+    const { html, sections } = render(await r.text(), page); art.innerHTML = html; shown = page; document.title = `${DOCS[page]}, Virtual Excavator`;
+    toc.innerHTML = `<ul>${Object.entries(DOCS).map(([k, name]) => `<li><a href="#${k}"${k === page ? ' aria-current="page"' : ''}>${name}</a>${k === page && sections.length ? `<ul>${sections.map((s) => `<li><a href="#${k}/${s.id}">${s.name}</a></li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>`;
+    await Promise.all([...art.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));      // so that a section link lands in the right place
+  }
+  const target = section && document.getElementById(section);
+  if (target) target.scrollIntoView(); else scrollTo(0, 0);
+}
+addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>
